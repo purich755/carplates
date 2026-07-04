@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 224" role="img" aria-label="Образец автомобильного номера А 000 АА, регион 58 RUS">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F4F4F1"/>
+      <stop offset="1" stop-color="#E7E7E2"/>
+    </linearGradient>
+    <filter id="emboss" x="-10%" y="-14%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="1.2" flood-color="#000000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <!-- Рамка и поле знака -->
+  <rect x="3" y="3" width="1034" height="218" rx="22" fill="#15140F"/>
+  <rect x="12" y="12" width="1016" height="200" rx="15" fill="url(#field)"/>
+
+  <!-- Разделитель секции региона -->
+  <line x1="806" y1="12" x2="806" y2="212" stroke="#15140F" stroke-width="7"/>
+
+  <!-- Крепёжные отверстия -->
+  <circle cx="52" cy="112" r="8" fill="#DDDDD8" stroke="#C9C9C3" stroke-width="2"/>
+  <circle cx="988" cy="112" r="8" fill="#DDDDD8" stroke="#C9C9C3" stroke-width="2"/>
+
+  <!-- Основной номер -->
+  <g fill="#15140F" font-family="Arial, Helvetica, sans-serif" font-weight="bold" filter="url(#emboss)">
+    <text x="152" y="162" font-size="106">А</text>
+    <text x="248" y="164" font-size="140" letter-spacing="6">000</text>
+    <text x="516" y="162" font-size="106" letter-spacing="8">АА</text>
+  </g>
+
+  <!-- Секция региона -->
+  <g filter="url(#emboss)">
+    <text x="917" y="106" font-size="100" font-family="Arial, Helvetica, sans-serif" font-weight="bold" fill="#15140F" text-anchor="middle">58</text>
+  </g>
+  <text x="856" y="186" font-size="44" font-family="Arial, Helvetica, sans-serif" font-weight="bold" fill="#15140F" text-anchor="start" letter-spacing="1">RUS</text>
+  <g>
+    <rect x="946" y="146" width="70" height="42" rx="3" fill="#FFFFFF" stroke="#15140F" stroke-width="2.5"/>
+    <rect x="947.5" y="160" width="67" height="14" fill="#1D4FA5"/>
+    <rect x="947.5" y="174" width="67" height="12.5" fill="#C43C36"/>
+  </g>
+</svg>

@@ -32,7 +32,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Лёгкое появление блоков при скролле (без анимации, если reduce-motion)
+  // Подсветка текущей страницы в навигации
+  var current = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.main-nav a').forEach(function (link) {
+    if (link.getAttribute('href') === current) {
+      link.classList.add('is-active');
+    }
+  });
+
+  // Появление блоков при скролле — тяжёлый fade-up со стаггером
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced && 'IntersectionObserver' in window) {
     var targets = document.querySelectorAll('[data-reveal]');
@@ -44,11 +52,15 @@ document.addEventListener('DOMContentLoaded', function () {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-    targets.forEach(function (el) {
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el, i) {
+      // стаггер внутри соседней группы: элементы одной секции каскадом
+      var siblings = el.parentElement ? el.parentElement.querySelectorAll('[data-reveal]') : [];
+      var indexInGroup = Array.prototype.indexOf.call(siblings, el);
+      var delay = (indexInGroup > -1 ? indexInGroup : 0) * 80;
       el.style.opacity = '0';
-      el.style.transform = 'translateY(12px)';
-      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .8s cubic-bezier(.32,.72,0,1) ' + delay + 'ms, transform .8s cubic-bezier(.32,.72,0,1) ' + delay + 'ms';
       io.observe(el);
     });
   }

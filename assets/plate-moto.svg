@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 568" role="img" aria-label="Образец мотономера 0000 ХХ, регион 58 RUS">
+  <defs>
+    <linearGradient id="mfield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F4F4F1"/>
+      <stop offset="1" stop-color="#E7E7E2"/>
+    </linearGradient>
+    <filter id="memboss" x="-10%" y="-8%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="1.4" flood-color="#000000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <!-- Рамка и поле знака -->
+  <rect x="3" y="3" width="714" height="562" rx="28" fill="#15140F"/>
+  <rect x="13" y="13" width="694" height="542" rx="19" fill="url(#mfield)"/>
+
+  <!-- Верхний ряд: цифры -->
+  <text x="360" y="212" font-size="196" font-family="Arial, Helvetica, sans-serif" font-weight="bold"
+        fill="#15140F" text-anchor="middle" letter-spacing="10" filter="url(#memboss)">0000</text>
+
+  <!-- Средний ряд: RUS и флаг -->
+  <text x="428" y="318" font-size="46" font-family="Arial, Helvetica, sans-serif" font-weight="bold"
+        fill="#15140F" text-anchor="start" letter-spacing="2">RUS</text>
+  <g>
+    <rect x="548" y="276" width="88" height="50" rx="3" fill="#FFFFFF" stroke="#15140F" stroke-width="2.5"/>
+    <rect x="549.5" y="293" width="85" height="17" fill="#1D4FA5"/>
+    <rect x="549.5" y="310" width="85" height="14.5" fill="#C43C36"/>
+  </g>
+
+  <!-- Разделитель нижнего ряда -->
+  <line x1="392" y1="342" x2="392" y2="548" stroke="#15140F" stroke-width="8"/>
+
+  <!-- Нижний ряд: буквы и регион -->
+  <g fill="#15140F" font-family="Arial, Helvetica, sans-serif" font-weight="bold" filter="url(#memboss)">
+    <text x="204" y="512" font-size="188" text-anchor="middle" letter-spacing="8">ХХ</text>
+    <text x="548" y="512" font-size="188" text-anchor="middle" letter-spacing="4">58</text>
+  </g>
+</svg>
